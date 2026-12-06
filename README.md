@@ -1,5 +1,7 @@
 # Hetionet drug repurposing
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24906440.svg)](https://doi.org/10.5281/zenodo.24906440)
+
 Prediction of drug–disease treatment relationships in the Hetionet biomedical knowledge graph using a relational graph convolutional network (R-GCN), evaluated on held-out links against a common-neighbour baseline.
 
 Question: can an R-GCN rank held-out compound–treats–disease links in
@@ -131,6 +133,9 @@ the sources listed in `metadata/sources.tsv` and checks it against
 `metadata/checksums.sha256`. Derived data and results are not distributed:
 they are regenerated from the raw data by the code in this repository. Code
 and environment: <https://github.com/WR678/hetionet-drug-repurposing> (MIT).
+Release v1.0.0 is archived on Zenodo at
+<https://doi.org/10.5281/zenodo.24906440>; the concept DOI
+<https://doi.org/10.5281/zenodo.24906439> always points to the latest release.
 
 ## Repository contents
 

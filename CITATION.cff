@@ -11,6 +11,7 @@ authors:
 repository-code: "https://github.com/WR678/hetionet-drug-repurposing"
 license: MIT
 version: 1.0.0
+doi: "10.5281/zenodo.24906440"
 date-released: "2026-12-07"
 keywords:
   - reproducibility
