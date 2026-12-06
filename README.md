@@ -46,8 +46,28 @@ command on every push. `pixi task list` shows all tasks.
 
 `pixi.lock` pins the environment for Linux (`linux-64`), macOS on Apple
 silicon and Intel (`osx-arm64`, `osx-64`) and Windows (`win-64`), with the CPU
-builds of PyTorch. The project has been run only on `linux-64`: Ubuntu 26.04
-under WSL2 and the GitHub Actions `ubuntu-latest` runner.
+builds of PyTorch. `pixi run reproduce` has finished from a clean clone on
+Ubuntu 26.04 under WSL2, the GitHub Actions `ubuntu-latest` runner, macOS on
+Apple silicon (M1) and Intel (GitHub Actions runners, 2026-12-06) and Windows 11
+(two laptops, one of them in the partner reproduction of 2026-12-07).
+
+On Windows, if Snakemake or Quarto stops with `Access is denied` while creating
+a folder under `%LOCALAPPDATA%`, the Windows session does not allow writing
+there. Point the user folders to a writable folder inside the clone and run the
+command again in the same PowerShell window; the steps that already finished
+are not repeated:
+
+```powershell
+$rt = Join-Path (Get-Location).Path '.snakemake/runtime'
+$env:LOCALAPPDATA = "$rt/local"; $env:APPDATA = "$rt/roaming"
+$env:WIN_PD_OVERRIDE_LOCAL_APPDATA = $env:LOCALAPPDATA
+$env:WIN_PD_OVERRIDE_APPDATA = $env:APPDATA
+$env:TEMP = "$rt/temp"; $env:TMP = $env:TEMP
+New-Item -ItemType Directory -Force $env:LOCALAPPDATA, $env:APPDATA, $env:TEMP | Out-Null
+pixi run --locked reproduce
+```
+
+`.snakemake/` is ignored by Git, so this leaves no changes in the repository.
 
 Without Pixi, Conda or Mamba users can build the environment from
 `envs/environment.yml`, which carries the version ranges of `pixi.toml`, or
@@ -82,7 +102,12 @@ workflow takes about 80 seconds and at most 1.2 GB of memory.
 
 Expected test AUROC (mean over the seeds 0, 1 and 2): R-GCN 0.908 and common
 neighbours 0.886 with random negatives; R-GCN 0.599 and common neighbours
-0.706 with degree-matched negatives.
+0.706 with degree-matched negatives. The common-neighbour values are the same
+on every machine. The R-GCN values can differ by 0.001 between processors,
+because the order of floating-point sums depends on the processor: the Linux
+runner and the Intel Mac gave 0.908 and 0.599, while the Apple M1 and two
+Windows laptops gave 0.907 and 0.598. Two runs on the same machine give
+identical files.
 
 ## Data
 
